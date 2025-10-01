@@ -81,7 +81,7 @@ First thing you need to do:
 ```
 apk update
 apk upgrade
-apk add make clang lld coreutils bash git e2fsprogs exfatprogs command-not-found
+apk add make clang lld coreutils bash git e2fsprogs exfatprogs command-not-found shadow
 chsh
 ```
 A list should come up, type in `bash`, enter, and then type in `exit`. Re-login into `root` and you should have bash now. It is very similar to `ash` so you need to check by doing:
