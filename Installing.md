@@ -75,6 +75,7 @@ There should lot's of text, if there isn't, then something went wrong.
 After this, clone RedDeb:
 ```
 git clone https://github.com/SCOS100/RedDeb
+cd RedDeb
 ```
 
 This part is where it gets tricky, you need an SD-Card of at least 16GB, and you need to acknowledge the fact that it needs to be formatted, there isn't a way to just drop in exFAT, so backup all the data on it or copy it somewhere else.
@@ -93,3 +94,44 @@ This should open up `parted`, if it errors with `No such file or directory.` or 
 mklabel gpt
 ```
 and type in `yes`, and press enter.
+
+Congratulations, you have just erased your SD-Card! Now, type in:
+```
+mkpart data fat32 0 100%
+```
+Press enter, then type in `i` and press enter again. You can now quit `parted` with `q` and enter.
+
+Remove the SD-Card from your phone and put it in again, this should refresh the partitions. Now type in:
+```
+mkfs.exfat /dev/block/mmcblk0p1
+```
+This should finally make the partition usable for us. Next type in `exit`, enter, and then `exit` again. This should get you back into LXC. Here, type in:
+```
+make spes-build
+```
+Let it do it's thing, it will take a long time, around 10 minutes, even with the fastest of SD-Cards.
+
+It will then show this:
+```
+New password:
+```
+This will be your user password, type in one, and confirm it by typing it again.
+
+With that done, it should now finish up and prompt you to install the `installer.zip` from the SD-Card in OrangeFox Recovery. (Note: RedDeb requires OrangeFox, which is provided for spes on the official website)
+
+Rebooting into OrangeFox, you need to press the tiny text on the bottom of the search bar, and press `SD-Card`. This will get you to the SD-Card. Press `installer.zip` and then `Install`.
+
+It will take a few seconds or minutes depending on how much data you are holding in Android (I know, weird thing).
+
+After that, press `Back`, go into the `Options` menu using the bottom menu buttons, press `Reboot` and then on the bottom press the slot that is black/unactive. You'll know it's unactive as the other one is filled with white. After a few seconds press `Reboot System` when it appears, and you'll reboot.
+
+Congratulations, you successfully installed RedDeb! After 10 seconds you'll boot and you can plug in the phone to a computer for ADB or Serial Console, or you can use the USB-C Hub with the Keyboard to login.
+
+The username for RedDeb is `reddeb`, and the password is the one you chosen.
+
+This environment does not have Wi-Fi, but you can use reverse tethering for it. There are tons of tutorials for this on the internet.
+
+# Part Extra: Next?
+Now that you have RedDeb you can do a lot of things, remember, this is real Alpine, no tricks, so everything works (and surprisingly NFC does too).
+
+You could make it a Server, a portable PC, anything you can imagine.
