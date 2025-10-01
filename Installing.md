@@ -13,7 +13,7 @@ and I will not take responsibility.
 # Part 1: What we'll do
 In this tutorial I'll show you how we can install RedDeb, aka Redmi Debian, on a device. This tutorial is able to install, but not limited to: Ubuntu, Debian, Alpine and more, all on your phone (Altought we will be installing Alpine). To do this, you'll need:
 
-1. Your Redmi phone (we'll cover the Redmi Note 11 here).
+1. Your Redmi phone (we'll cover the Redmi Note 11 with the **spesnd** kernel here).
 
 2. An USB hub with charging capabilities for the Redmi Phone.
 
