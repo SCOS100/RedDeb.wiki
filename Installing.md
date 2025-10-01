@@ -24,6 +24,24 @@ To start, you'll need Termux. You should already be comfortable using it, or at 
 
 First, type in this command:
 ```
+sudo bash -c 'bash - <(curl --silent https://raw.githubusercontent.com/moby/moby/master/contrib/check-config.sh)'
+```
+This will spit out some things. What you wanna look for are these:
+```
+- CONFIG_NAMESPACES: enabled
+- CONFIG_NET_NS: enabled
+- CONFIG_PID_NS: enabled
+- CONFIG_UTS_NS: enabled
+- CONFIG_CGROUPS: enabled
+- CONFIG_CGROUP_CPUACCT: enabled
+- CONFIG_CGROUP_DEVICE: enabled
+- CONFIG_CGROUP_FREEZER: enabled
+- CONFIG_CGROUP_SCHED: enabled
+```
+If one of them is set to `missing`, then LXC might not work, but there are workarounds on the internet. If **specifically** `CONFIG_PID_NS` is set to `missing`, then this won't work at all and you'll need to find a kernel that supports it or you'll need to build it yourself (remember, this tutorial is for **spes only**, but it can be used for other devices as well if some thinkering it put into it).
+
+After checking, type in:
+```
 apt update && apt upgrade && apt install exfatprogs parted git root-repo && apt install lxc
 ```
 This will install mkfs.exfat and LXC, which will be needed.
