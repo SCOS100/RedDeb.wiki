@@ -13,9 +13,9 @@ and I will not take responsibility.
 # Part 1: What we'll do
 In this tutorial I'll show you how we can install RedDeb, aka Redmi Debian, on a device. This tutorial is able to install, but not limited to: Ubuntu, Debian, Alpine and more, all on your phone (Altought we will be installing Alpine). To do this, you'll need:
 
-1. Your Redmi phone (we'll cover the Redmi Note 11 with the **spesnd** kernel here).
+1. Your phone (we'll cover the Redmi Note 11 with the **spesnd** kernel here).
 
-2. An USB hub with charging capabilities for the Redmi Phone.
+2. An USB-C hub with charging capabilities. Any will work fine.
 
 3. A USB keyboard and mouse (you can use a wireless dongle if you have one). 
 
@@ -38,7 +38,14 @@ This will spit out some things. What you wanna look for are these:
 - CONFIG_CGROUP_FREEZER: enabled
 - CONFIG_CGROUP_SCHED: enabled
 ```
-If one of them is set to `missing`, then LXC might not work, but there are workarounds on the internet. If **specifically** `CONFIG_PID_NS` is set to `missing`, then this won't work at all and you'll need to find a kernel that supports it or you'll need to build it yourself (remember, this tutorial is for **spes only**, but it can be used for other devices as well if some thinkering it put into it).
+If one of them is set to `missing`, then you'll need to find a kernel that supports it or you'll need to build it yourself (remember, this tutorial is for **spes only**, but it can be used for other devices as well if some thinkering it put into it).
+
+Then type in:
+```
+sudo zcat /proc/config.gz | grep "CONFIG_EXFAT_FS=y"
+sudo zcat /proc/config.gz | grep "CONFIG_EXT4_FS=y"
+```
+This should give output for both, if not, then you'll need to find a kernel that supports it or you'll need to build it yourself. 
 
 After checking, type in:
 ```
@@ -125,9 +132,10 @@ mkfs.exfat /dev/block/mmcblk0p1
 ```
 This should finally make the partition usable for us. Next type in `exit`, enter, and then `exit` again. This should get you back into LXC. Here, type in:
 ```
-make spes-build
+make
 ```
-Let it do it's thing, it will take a long time, around 10 minutes, even with the fastest of SD-Cards.
+It will prompt you to insert the device's codename if your SoC is supported, if not, check `[Porting](https://github.com/SCOS100/RedDeb/wiki/Porting)`.
+Let it do it's thing, it will take a long time, around 20-30 minutes, even with the fastest of SD-Cards.
 
 It will then show this:
 ```
