@@ -134,7 +134,7 @@ This should finally make the partition usable for us. Next type in `exit`, enter
 ```
 make
 ```
-It will prompt you to insert the device's codename if your SoC is supported, if not, check [Porting](https://github.com/SCOS100/RedDeb/wiki/Porting).
+It will prompt you to insert the device's codename if your SoC is supported, if not, check [`Porting`](https://github.com/SCOS100/RedDeb/wiki/Porting).
 Let it do it's thing, it will take a long time, around 20-30 minutes, even with the fastest of SD-Cards.
 
 It will then show this:
